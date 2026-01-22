@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Premium Hydration</title>
+    
+    <!-- 1. TAILWIND CSS (Design ke liye) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syncopate', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#3b82f6', // Blue brand color
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { margin: 0; overflow-x: hidden; }
+        /* 3D Canvas ko background me fix karne ke liye */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none; /* Mouse events pass through */
+        }
+        
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Hide Scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800 antialiased">
+
+    <!-- 3D SCENE CONTAINER -->
+    <div id="webgl-container"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 p-6 flex justify-between items-center backdrop-blur-md bg-white/30 border-b border-white/20">
+        <div class="text-2xl font-display font-bold tracking-widest text-brand">AURA.</div>
+        <div class="hidden md:flex space-x-8 font-semibold text-sm tracking-wide">
+            <a href="#home" class="hover:text-brand transition">HOME</a>
+            <a href="#about" class="hover:text-brand transition">STORY</a>
+            <a href="#flavors" class="hover:text-brand transition">FLAVORS</a>
+            <a href="#process" class="hover:text-brand transition">PROCESS</a>
+            <a href="#contact" class="hover:text-brand transition">CONTACT</a>
+        </div>
+        <button class="bg-black text-white px-6 py-2 rounded-full font-bold hover:bg-brand transition shadow-lg hover:shadow-blue-500/50">
+            SHOP NOW
+        </button>
+    </nav>
+
+    <!-- PAGE 1: HERO SECTION -->
+    <section id="home" class="h-screen w-full flex items-center relative px-6 md:px-20">
+        <div class="max-w-2xl z-10">
+            <p class="text-brand font-bold tracking-[0.3em] mb-4">NEXT GEN HYDRATION</p>
+            <h1 class="text-6xl md:text-8xl font-display font-bold leading-tight mb-6 text-slate-900">
+                TASTE THE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-400">FUTURE</span>
+            </h1>
+            <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+                Zero sugar. 100% Electrolytes. Crafted with precision for the modern athlete and creator. Experience the crisp taste of innovation.
+            </p>
+            <div class="flex gap-4">
+                <button class="bg-slate-900 text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition duration-300">GET STARTED</button>
+                <button class="border border-slate-900 px-8 py-4 rounded-full font-bold hover:bg-slate-100 transition duration-300">WATCH VIDEO</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT / STORY -->
+    <section id="about" class="min-h-screen w-full flex flex-col justify-center items-end px-6 md:px-20 relative">
+        <div class="max-w-xl text-right z-10 bg-white/60 p-10 rounded-3xl backdrop-blur-sm border border-white">
+            <h2 class="text-5xl font-display font-bold mb-6 text-slate-900">PURE <br>ENERGY</h2>
+            <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+                We didn't just make a drink; we engineered a feeling. Most energy drinks are packed with artificial junk. 
+                <br><br>
+                Aura is different. Using cold-press extraction and metallic filtration, we deliver purity you can taste and energy you can feel, without the crash.
+            </p>
+            <div class="flex justify-end gap-8 text-center">
+                <div>
+                    <span class="block text-3xl font-bold text-brand">0g</span>
+                    <span class="text-sm text-gray-500">SUGAR</span>
+                </div>
+                <div>
+                    <span class="block text-3xl font-bold text-brand">120mg</span>
+                    <span class="text-sm text-gray-500">CAFFEINE</span>
+                </div>
+                <div>
+                    <span class="block text-3xl font-bold text-brand">5</span>
+                    <span class="text-sm text-gray-500">VITAMINS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: FLAVORS -->
+    <section id="flavors" class="min-h-screen w-full flex flex-col justify-center items-center px-6 relative bg-slate-100">
+        <div class="absolute top-20 text-center z-10">
+            <h2 class="text-4xl font-display font-bold text-slate-900">CHOOSE YOUR VIBE</h2>
+            <p class="text-slate-500 mt-2">Click to switch the 3D Can flavor</p>
+        </div>
+
+        <!-- Flavor Controls -->
+        <div class="z-10 flex gap-6 mt-96 md:mt-[30vh]">
+            <!-- Card 1 -->
+            <div onclick="changeFlavor('#3b82f6', 'BLUE RASPBERRY')" class="cursor-pointer group bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 border border-transparent hover:border-blue-500 w-64 text-center">
+                <div class="w-12 h-12 rounded-full bg-blue-500 mx-auto mb-4 shadow-lg shadow-blue-500/50"></div>
+                <h3 class="font-bold text-xl mb-1">COSMIC BLUE</h3>
+                <p class="text-xs text-gray-500">Blue Raspberry & Mint</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div onclick="changeFlavor('#ef4444', 'CRIMSON CHERRY')" class="cursor-pointer group bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 border border-transparent hover:border-red-500 w-64 text-center">
+                <div class="w-12 h-12 rounded-full bg-red-500 mx-auto mb-4 shadow-lg shadow-red-500/50"></div>
+                <h3 class="font-bold text-xl mb-1">LAVA RED</h3>
+                <p class="text-xs text-gray-500">Cherry & Pomegranate</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div onclick="changeFlavor('#10b981', 'NEON LIME')" class="cursor-pointer group bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 border border-transparent hover:border-green-500 w-64 text-center">
+                <div class="w-12 h-12 rounded-full bg-green-500 mx-auto mb-4 shadow-lg shadow-green-500/50"></div>
+                <h3 class="font-bold text-xl mb-1">CYBER LIME</h3>
+                <p class="text-xs text-gray-500">Lemon, Lime & Ginger</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: PROCESS / INGREDIENTS -->
+    <section id="process" class="min-h-screen w-full flex items-center px-6 md:px-20 relative">
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-10 z-10">
+            <!-- Left side empty for 3D can -->
+            <div class="hidden md:block"></div> 
+            
+            <div class="space-y-8">
+                <h2 class="text-4xl font-display font-bold text-slate-900">WHAT'S INSIDE?</h2>
+                
+                <div class="flex items-start gap-4">
+                    <div class="bg-blue-100 p-3 rounded-lg text-brand font-bold text-xl">01</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Natural Guarana</h4>
+                        <p class="text-slate-600">Sourced from the Amazon, providing steady energy release.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div class="bg-blue-100 p-3 rounded-lg text-brand font-bold text-xl">02</div>
+                    <div>
+                        <h4 class="font-bold text-lg">B-Complex Vitamins</h4>
+                        <p class="text-slate-600">B6 and B12 to keep your brain sharp and focused.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div class="bg-blue-100 p-3 rounded-lg text-brand font-bold text-xl">03</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Alpine Water</h4>
+                        <p class="text-slate-600">Purest water base for the cleanest taste possible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: FOOTER / CONTACT -->
+    <section id="contact" class="h-[60vh] w-full bg-slate-900 text-white flex flex-col justify-center items-center relative z-10 mt-20">
+        <div class="text-center mb-10">
+            <h2 class="text-5xl font-display font-bold mb-4">JOIN THE HYPE</h2>
+            <p class="text-slate-400">Subscribe for exclusive drops and flavors.</p>
+        </div>
+        
+        <form class="flex w-full max-w-md gap-2">
+            <input type="email" placeholder="Enter your email" class="w-full px-6 py-4 rounded-full bg-slate-800 border border-slate-700 focus:outline-none focus:border-brand text-white">
+            <button class="bg-brand px-8 py-4 rounded-full font-bold hover:bg-blue-400 transition">JOIN</button>
+        </form>
+
+        <div class="absolute bottom-10 flex gap-8 text-slate-500 text-sm">
+            <a href="#" class="hover:text-white transition">INSTAGRAM</a>
+            <a href="#" class="hover:text-white transition">TWITTER</a>
+            <a href="#" class="hover:text-white transition">TIKTOK</a>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // --- TEXTURE GENERATOR (Professional Label) ---
+        function getLabelTexture(colorHex, flavorName) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = colorHex;
+            ctx.fillRect(0, 0, 1024, 1024);
+            
+            // Gradient Shine
+            const gradient = ctx.createLinearGradient(0, 0, 1024, 1024);
+            gradient.addColorStop(0, 'rgba(0,0,0,0.4)');
+            gradient.addColorStop(0.5, 'rgba(255,255,255,0.1)');
+            gradient.addColorStop(1, 'rgba(0,0,0,0.4)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0,0,1024,1024);
+
+            // Vertical Stripe
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(400, 0, 100, 1024);
+
+            // Text Setup
+            ctx.save();
+            ctx.translate(512, 512);
+            ctx.rotate(-Math.PI / 2);
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Brand Name
+            ctx.font = 'bold 200px Arial';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText("AURA", 0, 0);
+
+            // Flavor Name
+            ctx.font = 'bold 40px Arial';
+            ctx.fillStyle = '#cccccc';
+            ctx.fillText(flavorName, 0, 150);
+            
+            ctx.restore();
+            
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 16;
+            return tex;
+        }
+
+        // --- THREE.JS SETUP ---
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        // Camera setup
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        // --- REALISTIC CAN MODEL ---
+        const canGroup = new THREE.Group();
+
+        // 1. Can Body (Label)
+        const bodyGeo = new THREE.CylinderGeometry(1.5, 1.5, 5, 64);
+        const bodyMat = new THREE.MeshPhysicalMaterial({
+            map: getLabelTexture('#3b82f6', 'BLUE RASPBERRY'),
+            metalness: 0.4,
+            roughness: 0.3,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.1
+        });
+        const canBody = new THREE.Mesh(bodyGeo, bodyMat);
+        canBody.castShadow = true;
+        canBody.receiveShadow = true;
+
+        // 2. Aluminum Top & Bottom (Real Metal Look)
+        const metalMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            metalness: 0.95,
+            roughness: 0.2
+        });
+
+        const topGeo = new THREE.CylinderGeometry(1.5, 1.4, 0.5, 64);
+        const topPart = new THREE.Mesh(topGeo, metalMat);
+        topPart.position.y = 2.5;
+
+        const botGeo = new THREE.CylinderGeometry(1.4, 1.5, 0.5, 64);
+        const botPart = new THREE.Mesh(botGeo, metalMat);
+        botPart.position.y = -2.5;
+
+        // 3. Tab Opener
+        const tabGeo = new THREE.BoxGeometry(0.5, 0.1, 0.8);
+        const tab = new THREE.Mesh(tabGeo, metalMat);
+        tab.position.set(0, 2.8, 0);
+
+        canGroup.add(canBody, topPart, botPart, tab);
+        scene.add(canGroup);
+
+        // --- LIGHTING (Studio Quality) ---
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        const spotLight = new THREE.SpotLight(0xffffff, 20); // Bright key light
+        spotLight.position.set(10, 20, 10);
+        spotLight.angle = 0.5;
+        spotLight.penumbra = 0.5;
+        spotLight.castShadow = true;
+        scene.add(spotLight);
+
+        const fillLight = new THREE.PointLight(0xccddff, 2); // Blueish fill
+        fillLight.position.set(-10, 0, 10);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.PointLight(0xffffff, 5); // Backlight rim
+        rimLight.position.set(0, 5, -10);
+        scene.add(rimLight);
+
+        // --- GSAP ANIMATIONS (The Magic) ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Initial Position
+        canGroup.position.set(2, 0, 0);
+        canGroup.rotation.z = 0.2;
+        canGroup.rotation.y = -0.5;
+
+        // 1. Home -> About
+        gsap.to(canGroup.position, {
+            x: -2.5, // Move Left
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top bottom",
+                end: "top center",
+                scrub: 1
+            }
+        });
+        gsap.to(canGroup.rotation, {
+            y: Math.PI * 2, // Spin
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top bottom",
+                end: "top center",
+                scrub: 1
+            }
+        });
+
+        // 2. About -> Flavors
+        gsap.to(canGroup.position, {
+            x: 0, // Center
+            y: 0.5, // Float up slightly
+            scrollTrigger: {
+                trigger: "#flavors",
+                start: "top bottom",
+                end: "center center",
+                scrub: 1
+            }
+        });
+
+        // 3. Flavors -> Process (Move to left side again but zoomed)
+        gsap.to(canGroup.position, {
+            x: -2,
+            z: 2, // Zoom in
+            scrollTrigger: {
+                trigger: "#process",
+                start: "top bottom",
+                end: "center center",
+                scrub: 1
+            }
+        });
+        
+        // 4. Process -> Contact (Drop down)
+        gsap.to(canGroup.position, {
+            y: -8, // Drop out of view
+            scrollTrigger: {
+                trigger: "#contact",
+                start: "top bottom",
+                end: "center center",
+                scrub: 1
+            }
+        });
+
+        // --- FLAVOR CHANGER ---
+        window.changeFlavor = function(color, name) {
+            // Animate spin
+            gsap.to(canGroup.rotation, {
+                y: canGroup.rotation.y + Math.PI * 2,
+                duration: 0.5,
+                ease: "power2.inOut"
+            });
+
+            // Change Texture
+            setTimeout(() => {
+                bodyMat.map = getLabelTexture(color, name);
+                bodyMat.needsUpdate = true;
+            }, 250);
+        }
+
+        // --- RENDER LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Constant subtle floating
+            canGroup.position.y += Math.sin(Date.now() * 0.002) * 0.005;
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+    </script>
+</body>
+</html>
